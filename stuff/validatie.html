@@ -1,3 +1,30 @@
+
+<script type="module">
+	// Stap 1: zoek de input en stop die in een variabele
+	let inputElement = document.querySelector('input');
+
+	// Stap 2: luister naar het invalid event, en wacht tot dat afgevuurd wordt..
+	inputElement.addEventListener('invalid', function (ev) {
+		// Stap 3: pas de tekst in de validatiemelding aan
+		inputElement.setCustomValidity('Dit veld mag niet leeg zijn hoor..');
+	});
+
+	// Stap 4: maak de eigen melding leeg zodra er getypt wordt,
+	// anders blijft het veld altijd ongeldig
+	inputElement.addEventListener('input', function () {
+		inputElement.setCustomValidity('');
+	});
+
+	// Stap 5: voorkom dat de pagina herlaadt bij versturen,
+	// zodat de kleuren zichtbaar blijven
+	// (querySelectorAll, zodat het voor beide formulieren werkt)
+	document.querySelectorAll('form').forEach(function (form) {
+		form.addEventListener('submit', function (ev) {
+			ev.preventDefault();
+		});
+	});
+</script>
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -5,27 +32,46 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Document</title>
 	</head>
+
+
 	<body>
 		<form>
-			<label>Zoekterm <input required /></label>
+			<label>Zoekterm <input required /><span></span></label>
 			<button type="submit">Zoek!</button>
 		</form>
 
-		<script type="module">
-			// Stap 1: zoek de input en stop die in een variabele
-			let inputElement = document.querySelector('input');
+		<form>
+			<fieldset>
+				<legend>radio knop opties</legend>
 
-			// Stap 2: luister naar het invalid event, en wacht tot dat afgevuurd wordt..
-			inputElement.addEventListener('invalid', function (ev) {
-				// Stap 3: pas de tekst in de validatiemelding aan
-				inputElement.setCustomValidity('Dit veld mag niet leeg zijn hoor..');
-			});
-		</script>
+				<label><input type="radio" name="radio" value="1" required/> optie 1</label>
+				<label><input type="radio" name="radio" value="2" /> optie 2</label>
+				<label><input type="radio" name="radio" value="3" /> optie 3</label>
+			</fieldset>
+
+			<button type="submit">submit</button>
+		</form>
+
 
 		<style>
 			form:has(:user-invalid) {
 				background: #faa;
 			}
+
+			input:user-valid + span::before {
+				content: "✓";	
+				color: green;
+			}
+
+			/* radio-groep: rood als er niets gekozen is na versturen, groen na een keuze */
+			fieldset:has(:user-invalid) {
+				border-color: red;
+			}
+
+			fieldset:has(:user-valid) {
+				border-color: green;
+			}
+
 		</style>
 	</body>
 </html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>baseline-shift spike</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-content: center;
+            gap: 3rem;
+            padding: 2rem;
+            background: #111;
+            color: #eee;
+        }
+
+        h1 {
+            font-size: 1rem;
+            font-weight: normal;
+            opacity: .6;
+        }
+
+        /* --- 1. Statisch: sub, super en lengtes --- */
+        .statisch {
+            font-size: 2rem;
+            line-height: 2;
+        }
+
+        .super { baseline-shift: super; font-size: .6em; }
+        .sub   { baseline-shift: sub;   font-size: .6em; }
+
+        /* positieve lengte = omhoog, negatieve = omlaag */
+        .omhoog { baseline-shift: .5em;  color: hotpink; }
+        .omlaag { baseline-shift: -.5em; color: deepskyblue; }
+
+        /* --- 2. Alle waardes naast elkaar --- */
+        .vergelijk {
+            font-size: 2rem;
+            line-height: 3;
+            /* stippellijn die ongeveer op de baseline van de "x"-en valt */
+            text-decoration: underline dotted #888;
+            text-underline-offset: 0;
+        }
+
+        .vergelijk span {
+            font-size: .5em;
+            color: hotpink;
+            margin-right: 1em;
+        }
+
+        /* --- 3. Golf: elke letter is een span met eigen --i --- */
+        .golf {
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 800;
+            letter-spacing: .05em;
+        }
+
+        .golf span,
+        .golf img {
+            animation: golf 1.6s ease-in-out infinite alternate;
+            animation-delay: calc(var(--i) * -0.12s);
+        }
+
+        .golf img {
+            height: .8em;
+            filter: invert(1);
+        }
+
+        @keyframes golf {
+            from { baseline-shift: -.3em; color: deepskyblue; }
+            to   { baseline-shift: .3em;  color: hotpink; }
+        }
+
+        /* --- Melding als de browser het niet kent --- */
+        .melding {
+            padding: 1rem;
+            border: 1px solid hotpink;
+            border-radius: .5rem;
+        }
+
+        @supports (baseline-shift: 1em) {
+            .melding { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .golf span, .golf img { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <p class="melding">
+        Jouw browser ondersteunt <code>baseline-shift</code> nog niet op HTML-elementen,
+        dus hieronder verschuift er niets.
+    </p>
+
+    <section>
+        <h1>1. Statisch: sub, super en lengtes</h1>
+        <p class="statisch">
+            E = mc<span class="super">2</span>,
+            H<span class="sub">2</span>O,
+            en <span class="omhoog">omhoog</span> of <span class="omlaag">omlaag</span>.
+        </p>
+    </section>
+
+    <section>
+        <h1>2. Alle waardes naast elkaar (stippellijn ≈ baseline)</h1>
+        <p class="vergelijk">
+            x<span style="baseline-shift: 0">0</span>
+            x<span style="baseline-shift: super">super</span>
+            x<span style="baseline-shift: sub">sub</span>
+            x<span style="baseline-shift: 1em">1em</span>
+            x<span style="baseline-shift: -1em">-1em</span>
+            x<span style="baseline-shift: 50%">50%</span>
+        </p>
+    </section>
+
+    <section>
+        <h1>3. Een golf van baseline-shift</h1>
+        <p class="golf" aria-label="baseline">
+            <span aria-hidden="true" style="--i: 0">b</span><span aria-hidden="true" style="--i: 1">a</span><span aria-hidden="true" style="--i: 2">s</span><span aria-hidden="true" style="--i: 3">e</span><span aria-hidden="true" style="--i: 4">l</span><span aria-hidden="true" style="--i: 5">i</span><span aria-hidden="true" style="--i: 6">n</span><span aria-hidden="true" style="--i: 7">e</span>
+            <img src="wheelchair-active-svgrepo-com.svg" alt="" style="--i: 9">
+        </p>
+    </section>
+</body>
+</html>

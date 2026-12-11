@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>random</title>
+</head>
+<body>
+<button>klik voor verrassing
+</button>
+<img src="images.jpeg" alt="">
+<img src="images.jpeg" alt="">
+<img src="images.jpeg" alt="">
+<img src="images.jpeg" alt="">
+<img src="images.jpeg" alt="">
+
+<script>
+    const knop = document.querySelector('button');
+    const plaatjes = document.querySelectorAll('img');
+
+    knop.addEventListener('click', () => {
+        plaatjes.forEach((img) => {
+            const graden = Math.random() * 180 - 90; // tussen -90 en 90
+            img.style.setProperty('--rotatie', `${graden}deg`);
+        });
+    });
+</script>
+</body>
+</html>
+
+<style>
+    body {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+
+    }
+
+    button {
+        height: 20px;
+
+    }
+
+    img {
+        background-color: black;
+        height: 300px;
+        width: 400px;
+        transform: rotate(var(--rotatie, 0deg));
+        transition: transform 0.5s ease;    }
+</style>

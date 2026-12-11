@@ -926,4 +926,29 @@ $effect(() => {                               // draait in de browser na het mou
   <p><strong>Aanvulling:</strong> deze regel zet je niet in een willekeurig JS-bestand. Hij hoort in een <code>+page.js</code>, <code>+page.server.js</code>, <code>+layout.js</code> of <code>+layout.server.js</code>. In een layout geldt hij ook voor alle pagina's daaronder.</p>
   <p>Bron: <a href="https://svelte.dev/docs/kit/page-options#csr">page options: csr</a></p>
 
+  </section> 
+
+  <section id="sprint-16" >
+    <section>
+      <h3>18/11/26</h3>
+      <p>wat vandaag gedaan</p>
+      </section>
+      <section>
+      <h3>vragen</h3>
+      <ul>
+        <li>wat voor test zijn er</li>
+        <li>accessibility, performance, device, html, validator, SEO, lighthouse</li>
+
+                  --------
+        <li>kan netlify node.js + express.js runnen?</li>
+        <li>het kan maar is niet aan te raden, netlify is voor frontend en statische sites,
+
+                        node.js + express.js is een techstack die niet gemaakt is voor statische sites.</li>
+
+                    --------
+        <li>wat is Hydration?</li>
+        <li>het process waarbij JS eventlisteners, states, & interactieve logica toevoegd aan statische html</li>
+      </ul>
+    </section>    
   </section>
+    
