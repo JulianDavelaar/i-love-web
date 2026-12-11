@@ -27,7 +27,7 @@
             opacity: .6;
         }
 
-        /* --- 1. Statisch: sub, super en lengtes --- */
+        /*  1. Statisch: sub, super en lengtes  */
         .statisch {
             font-size: 2rem;
             line-height: 2;
@@ -40,13 +40,12 @@
         .omhoog { baseline-shift: .5em;  color: hotpink; }
         .omlaag { baseline-shift: -.5em; color: deepskyblue; }
 
-        /* --- 2. Alle waardes naast elkaar --- */
+        /* 2. Alle waardes naast elkaar */
+        /* fff */
         .vergelijk {
             font-size: 2rem;
             line-height: 3;
-            /* stippellijn die ongeveer op de baseline van de "x"-en valt */
-            text-decoration: underline dotted #888;
-            text-underline-offset: 0;
+  
         }
 
         .vergelijk span {
@@ -55,7 +54,7 @@
             margin-right: 1em;
         }
 
-        /* --- 3. Golf: elke letter is een span met eigen --i --- */
+        /* 3. Golf: elke letter is een span met eigen --i */
         .golf {
             font-size: clamp(2rem, 8vw, 5rem);
             font-weight: 800;
@@ -78,20 +77,6 @@
             to   { baseline-shift: .3em;  color: hotpink; }
         }
 
-        /* --- Melding als de browser het niet kent --- */
-        .melding {
-            padding: 1rem;
-            border: 1px solid hotpink;
-            border-radius: .5rem;
-        }
-
-        @supports (baseline-shift: 1em) {
-            .melding { display: none; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .golf span, .golf img { animation: none; }
-        }
     </style>
 </head>
 <body>
@@ -110,7 +95,7 @@
     </section>
 
     <section>
-        <h1>2. Alle waardes naast elkaar (stippellijn ≈ baseline)</h1>
+        <h1>2. Alle waardes naast elkaar</h1>
         <p class="vergelijk">
             x<span style="baseline-shift: 0">0</span>
             x<span style="baseline-shift: super">super</span>
